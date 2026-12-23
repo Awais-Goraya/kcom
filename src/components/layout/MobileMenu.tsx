@@ -13,18 +13,17 @@ export default function MobileMenu({ open, pathname, onClose }: MobileMenuProps)
   return (
     <div
       aria-hidden={!open}
-      className={`fixed inset-0 z-50 flex flex-col bg-black/95 backdrop-blur-2xl transition-[opacity,visibility] duration-500 xl:hidden ${
-        open ? "visible opacity-100" : "invisible opacity-0"
-      }`}
+      className={`fixed inset-0 z-50 flex flex-col bg-black transition-[opacity,visibility] duration-500 xl:hidden ${open ? "visible opacity-100" : "invisible opacity-0"
+        }`}
     >
-      {/* Soft white glow — black & white theme ke andar hi depth ke liye */}
+      {/* Soft maroon glow — CI colours ke andar hi depth ke liye */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 right-[-20%] h-80 w-80 rounded-full bg-white/10 blur-3xl"
+        className="pointer-events-none absolute -top-32 right-[-20%] h-80 w-80 rounded-full bg-brand-maroon/60 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-[-10%] left-[-20%] h-80 w-80 rounded-full bg-white/[0.07] blur-3xl"
+        className="pointer-events-none absolute bottom-[-10%] left-[-20%] h-80 w-80 rounded-full bg-brand-red/20 blur-3xl"
       />
 
       <nav
@@ -48,9 +47,8 @@ export default function MobileMenu({ open, pathname, onClose }: MobileMenuProps)
                   href={link.href}
                   onClick={onClose}
                   tabIndex={open ? 0 : -1}
-                  className={`group flex items-baseline gap-4 py-2 text-4xl font-light tracking-wide transition-colors duration-300 ${
-                    isActive ? "text-white" : "text-white/60 hover:text-white"
-                  }`}
+                  className={`group flex items-baseline gap-4 py-2 text-4xl font-light tracking-wide transition-colors duration-300 ${isActive ? "text-white" : "text-white/60 hover:text-white"
+                    }`}
                 >
                   <span className="font-mono text-xs tracking-[0.3em] text-white/40 transition-colors group-hover:text-white/80">
                     {String(index + 1).padStart(2, "0")}
@@ -60,9 +58,8 @@ export default function MobileMenu({ open, pathname, onClose }: MobileMenuProps)
                   </span>
                   <span
                     aria-hidden="true"
-                    className={`h-px flex-1 origin-left bg-white/30 transition-transform duration-500 ${
-                      isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                    }`}
+                    className={`h-px flex-1 origin-left bg-white/30 transition-transform duration-500 ${isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                      }`}
                   />
                 </Link>
               </li>
@@ -71,9 +68,8 @@ export default function MobileMenu({ open, pathname, onClose }: MobileMenuProps)
         </ul>
 
         <p
-          className={`mt-14 text-[11px] uppercase tracking-[0.45em] text-white/40 ${
-            open ? "animate-menu-link" : "opacity-0"
-          }`}
+          className={`mt-14 text-[11px] uppercase tracking-[0.45em] text-white/40 ${open ? "animate-menu-link" : "opacity-0"
+            }`}
           style={{ animationDelay: "560ms" }}
         >
           {siteConfig.tagline}
