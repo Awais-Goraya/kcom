@@ -91,7 +91,7 @@ export default function ServicesListSection() {
                               aria-hidden="true"
                               className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
                             />
-                            <span className="absolute left-7 top-6 rounded-full border border-white/30 bg-black/40 px-4 py-1.5 font-mono text-xs tracking-[0.35em] text-white backdrop-blur">
+                            <span className="absolute left-7 top-6 hidden rounded-full border border-white/30 bg-black/40 px-4 py-1.5 font-mono text-xs tracking-[0.35em] text-white backdrop-blur">
                               {service.number} / 04
                             </span>
                             <p className="absolute bottom-7 left-7 right-7 text-2xl font-semibold leading-snug text-white">
@@ -116,7 +116,7 @@ export default function ServicesListSection() {
                         aria-hidden="true"
                         className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
                       />
-                      <span className="absolute left-7 top-6 rounded-full border border-white/30 bg-black/40 px-4 py-1.5 font-mono text-xs tracking-[0.35em] text-white backdrop-blur">
+                      <span className="absolute left-7 top-6 hidden rounded-full border border-white/30 bg-black/40 px-4 py-1.5 font-mono text-xs tracking-[0.35em] text-white backdrop-blur">
                         {service.number} / 04
                       </span>
                       <p className="absolute bottom-7 left-7 right-7 text-2xl font-semibold leading-snug text-white">
@@ -158,7 +158,7 @@ export default function ServicesListSection() {
                       aria-hidden="true"
                       className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
                     />
-                    <span className="absolute left-7 top-6 rounded-full border border-white/30 bg-black/40 px-4 py-1.5 font-mono text-xs tracking-[0.35em] text-white backdrop-blur">
+                    <span className="absolute left-7 top-6 hidden rounded-full border border-white/30 bg-black/40 px-4 py-1.5 font-mono text-xs tracking-[0.35em] text-white backdrop-blur">
                       {service.number} / 04
                     </span>
                     <p className="absolute bottom-7 left-7 right-7 text-2xl font-semibold leading-snug text-white">
