@@ -10,6 +10,13 @@ type MobileMenuProps = {
 };
 
 export default function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
+  // Nav links ke aakhir me Contact bhi — desktop par ye CTA button hai,
+  // mobile menu me 05 number par aata hai.
+  const links = [
+    ...siteConfig.navLinks,
+    { label: "Contact", href: siteConfig.cta.href },
+  ];
+
   return (
     <div
       aria-hidden={!open}
@@ -31,7 +38,7 @@ export default function MobileMenu({ open, pathname, onClose }: MobileMenuProps)
         className="relative flex flex-1 flex-col justify-center px-8 pt-24"
       >
         <ul className="space-y-2">
-          {siteConfig.navLinks.map((link, index) => {
+          {links.map((link, index) => {
             const isActive =
               link.href === "/"
                 ? pathname === "/"
@@ -70,7 +77,7 @@ export default function MobileMenu({ open, pathname, onClose }: MobileMenuProps)
         <p
           className={`mt-14 text-[11px] uppercase tracking-[0.45em] text-white/40 ${open ? "animate-menu-link" : "opacity-0"
             }`}
-          style={{ animationDelay: "560ms" }}
+          style={{ animationDelay: "640ms" }}
         >
           {siteConfig.tagline}
         </p>
