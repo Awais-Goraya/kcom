@@ -4,7 +4,8 @@ import Reveal, { SectionHeading } from "@/components/shared/Reveal";
 const engagements = [
   "Invited sustainability panelist at DRC Travel Meet 2026.",
   "Creative and screen economy tourism panelist at the Magical Kenya Travel Expo (MKTE) 2026.",
-  "Prime-time interview on Tanzanian national television discussing the importance and potential of intra-African travel.",
+  "Prime-time interview on Tanzanian national television discussing the importance and potential of intra-African travel, 2023.",
+  "Invited to the Zambia International Tourism Expo (ZATEX) 2025."
 ];
 
 /** African Tourism Engagements & Industry Platforms. */
@@ -67,9 +68,6 @@ export default function ExperienceEngagementsSection() {
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-            <p className="absolute bottom-6 left-6 right-6 text-sm font-semibold uppercase tracking-[0.22em] text-white">
-              Speaking in the DRC — music &amp; tourism festival
-            </p>
           </div>
         </Reveal>
       </div>

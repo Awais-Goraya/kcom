@@ -5,13 +5,13 @@ import Reveal, { SectionHeading } from "@/components/shared/Reveal";
 export default function AfricaStorySection() {
   return (
     <section className="relative overflow-hidden bg-white text-black">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-24 lg:grid-cols-2 lg:px-10 lg:py-32">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-32">
         <Reveal>
           <SectionHeading
             eyebrow="Our Africa"
             title={
               <>
-                Extraordinary Assets,{" "}
+                Extraordinary Assets -{" "}
                 <span className="text-outline-black">Culture and Heritage.</span>
               </>
             }
@@ -39,25 +39,36 @@ export default function AfricaStorySection() {
             </p>
           </div>
         </Reveal>
-        <div className="flex flex-col gap-5">
-          <Reveal delay={150}>
+        <div className="grid grid-cols-2 gap-5">
+          <Reveal className="col-span-2" delay={150}>
             <div className="group relative aspect-[16/10] overflow-hidden rounded-[2rem]">
               <Image
-                src="/images/gallery/culture-maasai-group.jpg"
-                alt="Maasai performers in traditional dress at a tourism expo"
+                src="/images/gallery/culture-people-sustainability.jpeg"
+                alt="Local community members in traditional dress gathered outdoors"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                className="object-cover object-[center_35%] transition-transform duration-700 group-hover:scale-105"
               />
             </div>
           </Reveal>
           <Reveal delay={250}>
-            <div className="group relative aspect-[16/10] overflow-hidden rounded-[2rem]">
+            <div className="group relative aspect-square overflow-hidden rounded-[2rem]">
+              <Image
+                src="/images/gallery/culture-maasai-group.jpg"
+                alt="Maasai performers in traditional dress at a tourism expo"
+                fill
+                sizes="(max-width: 1024px) 50vw, 25vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+            </div>
+          </Reveal>
+          <Reveal delay={350}>
+            <div className="group relative aspect-square overflow-hidden rounded-[2rem]">
               <Image
                 src="/images/gallery/culture-maasai-lodge.jpg"
                 alt="Maasai hosts in traditional dress welcoming guests at a lodge"
                 fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="(max-width: 1024px) 50vw, 25vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
             </div>

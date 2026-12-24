@@ -6,6 +6,7 @@ import ExperienceEngagementsSection from "@/components/experience/ExperienceEnga
 import ExperienceQualificationsSection from "@/components/experience/ExperienceQualificationsSection";
 import ExperienceGallerySection from "@/components/experience/ExperienceGallerySection";
 import WorkTogetherSection from "@/components/shared/WorkTogetherSection";
+import ExperienceDrcSection from "@/components/experience/ExperienceDrcSection";
 
 export const metadata: Metadata = { title: "Our Experience & Leadership" };
 
@@ -17,7 +18,8 @@ export default function ExperiencePage() {
       <ExperienceFoundationSection />
       <ExperienceFounderSection />
       <ExperienceEngagementsSection />
-      <ExperienceQualificationsSection />
+      <ExperienceDrcSection />
+      {/* <ExperienceQualificationsSection /> */}
       <ExperienceGallerySection />
       <WorkTogetherSection />
     </main>

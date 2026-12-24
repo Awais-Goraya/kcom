@@ -24,9 +24,6 @@ export default function AfricaIntraTravelSection() {
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"
               />
-              <span className="absolute bottom-4 left-4 text-[10px] font-bold uppercase tracking-[0.25em] text-white">
-                Zanzibar
-              </span>
             </div>
             <div className="group relative aspect-[16/10] overflow-hidden rounded-3xl border border-white/15 shadow-[0_30px_70px_rgba(0,0,0,0.55)]">
               <Image
@@ -40,9 +37,6 @@ export default function AfricaIntraTravelSection() {
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"
               />
-              <span className="absolute bottom-4 left-4 text-[10px] font-bold uppercase tracking-[0.25em] text-white">
-                MKTE 2026
-              </span>
             </div>
           </div>
         </Reveal>

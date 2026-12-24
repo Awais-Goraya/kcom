@@ -84,7 +84,6 @@ export const services = [
       "Educational television series and learning content.",
       "Destination and tourism promotional films.",
       "Corporate productions and digital video content.",
-      "International storytelling projects and production management.",
       "Creative direction, multi-camera and broadcast production.",
     ],
     closing: null,

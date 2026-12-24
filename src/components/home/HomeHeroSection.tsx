@@ -9,6 +9,7 @@ import { siteConfig } from "@/config/site";
  * Home hero — content Awais ne 2026-12-18 ko confirm kiya:
  * heading "Connecting Africa to the World..." + teen paragraphs + belief line.
  * Right: founder photo arch frame, parallax, rotating badge.
+ * Picture mobile par choti hai, desktop par size waisa hi hai.
  */
 
 function AnimatedLine({
@@ -159,7 +160,7 @@ export default function HomeHeroSection() {
         </div>
 
         <div
-          className="relative mx-auto w-full max-w-[400px] transition-transform duration-500 ease-out lg:h-full lg:max-w-[430px]"
+          className="relative mx-auto w-full max-w-[300px] transition-transform duration-500 ease-out sm:max-w-[400px] lg:h-full lg:max-w-[430px]"
           style={{
             transform: `translate(${offset.x * 14}px, ${offset.y * 14}px)`,
           }}

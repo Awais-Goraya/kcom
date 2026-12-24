@@ -7,6 +7,9 @@ import Reveal, { SectionHeading } from "@/components/shared/Reveal";
 /**
  * Recognition gallery — sirf pehli 4 images, neeche koi text nahi,
  * sab ek hi size me (empty space nahi), click par lightbox khulta hai.
+ * UNFPA Master Trainer caption grid me sab se pehle card ki surat me hai
+ * (client ki hidayat: caption awards/certificates pictures ke sath lagao).
+ * Videos: MKTE + Zambia short ki hui (music ke sath), Tanzania news clip add.
  */
 const gallery = [
   {
@@ -75,6 +78,20 @@ export default function ExperienceGallerySection() {
           />
         </Reveal>
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal>
+            <div className="flex h-full items-center rounded-3xl border border-black/10 bg-black p-7 shadow-sm">
+              <p className="text-[15px] leading-relaxed text-neutral-300">
+                Her professional development includes Sustainable Destination
+                Management through the UN Tourism Online Academy and Lucerne
+                University of Applied Sciences and Arts. In 2026, she was
+                recognised as a{" "}
+                <span className="font-semibold text-[#F6DEC6]">
+                  Master Trainer in the UNFPA Global Technology-Facilitated
+                  Gender-Based Violence (TFGBV) Training Programme, Cohort 2.
+                </span>
+              </p>
+            </div>
+          </Reveal>
           {gallery.map((item, index) => (
             <Reveal key={item.src} delay={(index % 2) * 120}>
               <button
@@ -97,7 +114,7 @@ export default function ExperienceGallerySection() {
             </Reveal>
           ))}
         </div>
-        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <Reveal>
             <div className="overflow-hidden rounded-3xl border border-black/10 bg-black shadow-sm">
               <video
@@ -106,7 +123,7 @@ export default function ExperienceGallerySection() {
                 poster="/images/gallery/mkte-video-poster.jpg"
                 className="aspect-video w-full"
               >
-                <source src="/videos/mkte-2026-panel.mp4" type="video/mp4" />
+                <source src="/videos/mkte-2026-panel-1.mp4" type="video/mp4" />
               </video>
               <p className="px-5 py-4 text-sm font-medium text-white">
                 MKTE 2026 — Panel Session, Nairobi
@@ -122,12 +139,30 @@ export default function ExperienceGallerySection() {
                 className="aspect-video w-full"
               >
                 <source
-                  src="/videos/zambia-travel-expo-interview.mp4"
+                  src="/videos/zambia-travel-expo-interview-1.mp4"
                   type="video/mp4"
                 />
               </video>
               <p className="px-5 py-4 text-sm font-medium text-white">
                 Zambia Travel Expo — Interview
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={240}>
+            <div className="overflow-hidden rounded-3xl border border-black/10 bg-black shadow-sm">
+              <video
+                controls
+                preload="metadata"
+                poster="/images/gallery/tanzania-video-poster.jpg"
+                className="aspect-video w-full object-contain"
+              >
+                <source
+                  src="/videos/tanzania-news-interview.mp4"
+                  type="video/mp4"
+                />
+              </video>
+              <p className="px-5 py-4 text-sm font-medium text-white">
+                Tanzania News — Interview
               </p>
             </div>
           </Reveal>
