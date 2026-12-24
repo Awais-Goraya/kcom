@@ -202,9 +202,9 @@ export default function HomeHeroSection() {
                     d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"
                   />
                 </defs>
-                <text className="fill-white/85 text-[8.5px] uppercase tracking-[3px]">
-                  <textPath href="#hero-badge-circle">
-                    We Tell Your Story • K.COM • We Tell Your Story • K.COM •
+                <text className="fill-white/85 text-[8.5px] uppercase tracking-[3.4px]">
+                  <textPath href="#hero-badge-circle" textLength={238}>
+                    We Tell Your Story • K.COM •
                   </textPath>
                 </text>
               </svg>
