@@ -139,7 +139,7 @@ export default function ExperienceGallerySection() {
                 className="aspect-video w-full"
               >
                 <source
-                  src="/videos/zambia-travel-expo-interview-2.mp4"
+                  src="/videos/zambia-travel-expo-interview-3.mp4"
                   type="video/mp4"
                 />
               </video>
