@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { siteConfig } from "@/config/site";
@@ -8,8 +7,9 @@ import { siteConfig } from "@/config/site";
 /**
  * Home hero — content Awais ne 2026-12-18 ko confirm kiya:
  * heading "Connecting Africa to the World..." + teen paragraphs + belief line.
- * Right: founder photo arch frame, parallax, rotating badge.
- * Picture mobile par choti hai, desktop par size waisa hi hai.
+ * Client ki hidayat (2026-12-24): founder photo remove — "I am all over
+ * the website". Revolving K-Com circle bara karke arch frame ke center
+ * me creative tareeqay se lagaya hai.
  */
 
 function AnimatedLine({
@@ -159,8 +159,9 @@ export default function HomeHeroSection() {
           </div>
         </div>
 
+        {/* Revolving circle — arch frame ke center me, bara size */}
         <div
-          className="relative mx-auto w-full max-w-[300px] transition-transform duration-500 ease-out sm:max-w-[400px] lg:h-full lg:max-w-[430px]"
+          className="relative mx-auto w-full max-w-[340px] transition-transform duration-500 ease-out sm:max-w-[430px] lg:h-full lg:max-w-[460px]"
           style={{
             transform: `translate(${offset.x * 14}px, ${offset.y * 14}px)`,
           }}
@@ -169,58 +170,58 @@ export default function HomeHeroSection() {
             aria-hidden="true"
             className="absolute inset-0 translate-x-5 translate-y-5 rounded-b-[2rem] rounded-t-[999px] border border-white/25"
           />
-          <div className="group relative aspect-[3/4] animate-image-reveal lg:aspect-auto lg:h-full lg:min-h-[680px] overflow-hidden rounded-b-[2rem] rounded-t-[999px] border border-white/15 shadow-[0_40px_90px_rgba(0,0,0,0.6)] [animation-delay:450ms]">
-            <Image
-              src="/images/home/keutlwang-reid.png"
-              alt="Keutlwang Reid — Founder & Executive Director, K-Com"
-              fill
-              preload
-              fetchPriority="high"
-              sizes="(max-width: 640px) 85vw, 430px"
-              className="object-cover object-top transition-transform duration-[1400ms] ease-out group-hover:scale-105"
+          <div className="relative flex aspect-[3/4] animate-image-reveal items-center justify-center overflow-hidden rounded-b-[2rem] rounded-t-[999px] border border-white/15 bg-gradient-to-b from-brand-maroon/50 via-black to-black shadow-[0_40px_90px_rgba(0,0,0,0.6)] [animation-delay:450ms] lg:aspect-auto lg:h-full lg:min-h-[680px]">
+            {/* Center glow */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-red/25 blur-3xl"
+            />
+            {/* Concentric rings */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-1/2 h-[24rem] w-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10"
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"
+              className="pointer-events-none absolute left-1/2 top-1/2 h-[19rem] w-[19rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/15"
             />
-          </div>
 
-          <div
-            aria-hidden="true"
-            className="absolute -left-6 top-10 flex h-28 w-28 animate-fade-up items-center justify-center rounded-full border border-white/15 bg-black/80 backdrop-blur sm:-left-12"
-            style={{ animationDelay: "1100ms" }}
-          >
-            <svg
-              viewBox="0 0 100 100"
-              className="absolute inset-0 h-full w-full animate-spin-slow"
+            {/* Bara revolving badge — bilkul center me */}
+            <div
+              aria-hidden="true"
+              className="relative flex h-60 w-60 animate-fade-up items-center justify-center rounded-full border border-white/20 bg-black/80 shadow-[0_30px_80px_rgba(0,0,0,0.65)] backdrop-blur sm:h-72 sm:w-72"
+              style={{ animationDelay: "900ms" }}
             >
-              <defs>
-                <path
-                  id="hero-badge-circle"
-                  d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
-                />
-              </defs>
-              <text className="fill-white/80 text-[9.5px] uppercase tracking-[2.6px]">
-                <textPath href="#hero-badge-circle">
-                  We Tell Your Story • K.COM •
-                </textPath>
-              </text>
-            </svg>
-            <span className="text-lg font-semibold text-white">K</span>
-          </div>
-
-          <div
-            className="absolute -bottom-6 -left-4 animate-fade-up sm:-left-14"
-            style={{ animationDelay: "1250ms" }}
-          >
-            <div className="animate-float rounded-2xl border border-white/15 bg-black/70 px-6 py-4 shadow-[0_24px_50px_rgba(0,0,0,0.55)] backdrop-blur-xl">
-              <p className="text-base font-semibold tracking-wide text-white">
-                Keutlwang Reid
-              </p>
-              <p className="mt-0.5 text-[10px] uppercase tracking-[0.28em] text-white/55">
-                Founder &amp; Executive Director
-              </p>
+              <svg
+                viewBox="0 0 100 100"
+                className="absolute inset-0 h-full w-full animate-spin-slow"
+              >
+                <defs>
+                  <path
+                    id="hero-badge-circle"
+                    d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"
+                  />
+                </defs>
+                <text className="fill-white/85 text-[8.5px] uppercase tracking-[3px]">
+                  <textPath href="#hero-badge-circle">
+                    We Tell Your Story • K.COM • We Tell Your Story • K.COM •
+                  </textPath>
+                </text>
+              </svg>
+              <div className="flex h-28 w-28 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] sm:h-32 sm:w-32">
+                <span className="text-5xl font-semibold text-white sm:text-6xl">
+                  K
+                </span>
+              </div>
             </div>
+
+            {/* Neeche tagline */}
+            <p
+              aria-hidden="true"
+              className="absolute bottom-10 left-0 right-0 text-center text-[11px] font-semibold uppercase tracking-[0.45em] text-white/50"
+            >
+              We Tell Your Story
+            </p>
           </div>
         </div>
       </div>

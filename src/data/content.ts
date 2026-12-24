@@ -70,7 +70,7 @@ export const services = [
   {
     number: "04",
     title: "Television, Film & Creative Media Production",
-    image: "/images/gallery/culture-maasai-lodge.jpg",
+    image: "/images/services/services-4.jpeg",
     imageAlt: "Film crew working with a cinema camera on location",
     summary:
       "Creating documentaries, educational programmes, destination films and digital content that inform, engage and bring stories to life.",

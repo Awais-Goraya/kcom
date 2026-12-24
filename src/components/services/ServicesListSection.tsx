@@ -9,6 +9,8 @@ import { services } from "@/data/content";
  * Client ki extra pics (2026-12-19) isi design me fit ki hain:
  * 01 ke neeche teeno pics chhoti ek saath, 03 me picture chhoti
  * aur us ke neeche MKTE panel wali pic.
+ * Service 04 (slate wali picture) mobile par object-contain hai
+ * taake poori picture nazar aaye, cut na ho.
  */
 const extraImages: Record<string, { src: string; alt: string }[]> = {
   "01": [
@@ -141,13 +143,16 @@ export default function ServicesListSection() {
                     </div>
                   </div>
                 ) : (
-                  <div className="group relative h-full min-h-[380px] overflow-hidden rounded-[2rem] shadow-[0_36px_80px_rgba(0,0,0,0.3)] lg:min-h-[640px]">
+                  <div className="group relative h-full min-h-[380px] overflow-hidden rounded-[2rem] bg-black shadow-[0_36px_80px_rgba(0,0,0,0.3)] lg:min-h-[640px]">
                     <Image
                       src={service.image}
                       alt={service.imageAlt}
                       fill
                       sizes="(max-width: 1024px) 90vw, 600px"
-                      className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-105"
+                      className={`transition-transform duration-[1400ms] ease-out group-hover:scale-105 ${service.number === "04"
+                        ? "lg:object-cover"
+                        : "object-cover"
+                        }`}
                     />
                     <div
                       aria-hidden="true"

@@ -6,6 +6,8 @@ import Reveal, { SectionHeading } from "@/components/shared/Reveal";
  * Client ka bheja hua text verbatim, Kinshasa festival ki 2 pictures,
  * performance video aur boat wali picture (SA flag) ke sath.
  * Pictures par koi caption nahi (client ki hidayat).
+ * Heading me "Democratic Republic of Congo (2025)" chotay font me
+ * hai (client ki hidayat 2026-12-24).
  */
 export default function ExperienceDrcSection() {
     return (
@@ -20,9 +22,9 @@ export default function ExperienceDrcSection() {
                     eyebrow="International Engagements"
                     title={
                         <>
-                            International Cultural Representation –{" "}
-                            <span className="text-outline">
-                                Democratic Republic of Congo (2025)
+                            International Cultural Representation
+                            <span className="text-outline mt-2 block text-[0.62em] leading-tight">
+                                – Democratic Republic of Congo (2025)
                             </span>
                         </>
                     }
