@@ -8,6 +8,11 @@ import nodemailer from "nodemailer";
  * Vercel Environment Variables me dalne hain:
  *   SMTP_USER = awaisgoraya@kcomgroup.africa
  *   SMTP_PASS = Zoho app-specific password (accounts.zoho.com > Security > App passwords)
+ *
+ * Testing ke liye CONTACT_TO env var set karke enquiries kisi aur
+ * mailbox par bheji ja sakti hain (maslan awaisgoraya@kcomgroup.africa).
+ * CONTACT_TO na ho to default info@kcomgroup.africa hai — test ke baad
+ * CONTACT_TO hata kar dobara deploy karna hai.
  */
 export async function POST(request: Request) {
     let body: Record<string, unknown>;
@@ -71,7 +76,7 @@ export async function POST(request: Request) {
     try {
         await transporter.sendMail({
             from: `"K-Com Website" <${user}>`,
-            to: "info@kcomgroup.africa",
+            to: process.env.CONTACT_TO || "info@kcomgroup.africa",
             replyTo: `"${name.replace(/"/g, "")}" <${email}>`,
             subject: `Website Enquiry — ${interest}`,
             text: [
