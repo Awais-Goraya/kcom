@@ -6,7 +6,7 @@ import Reveal, { SectionHeading } from "@/components/shared/Reveal";
 const interests = [
   "Destination Marketing & Tourism Development",
   "Sustainable Destination Management",
-  "Strategic Communications & International Media",
+  "Strategic Communications & International Media — Consultancy and Advisory Services",
   "Television, Film & Creative Media Production",
   "Speaking & Industry Platforms",
   "Partnerships & Collaboration",
@@ -17,15 +17,49 @@ const inputClass =
 
 /**
  * Contact — Let's Work Together + message form (short content 2026-12-18).
- * NOTE: Client file me email/phone/address nahi diya gaya, is liye
- * form abhi front-end hai; contact email milte hi isay connect karna hai.
+ * Form /api/contact par submit hota hai, enquiries info@kcomgroup.africa
+ * par jati hain (client ka choose kiya hua mailbox, 2026-12-26).
  */
 export default function ContactMainSection() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSent(true);
+    setSending(true);
+    setError(null);
+
+    const form = new FormData(event.currentTarget);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.get("name"),
+          email: form.get("email"),
+          organisation: form.get("organisation"),
+          interest: form.get("interest"),
+          message: form.get("message"),
+          website: form.get("website"),
+        }),
+      });
+      const data = (await response.json().catch(() => null)) as {
+        error?: string;
+      } | null;
+      if (!response.ok) {
+        throw new Error(data?.error ?? "Your message could not be sent.");
+      }
+      setSent(true);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Your message could not be sent. Please try again.",
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -172,11 +206,29 @@ export default function ContactMainSection() {
                   placeholder="Your Message"
                   className={`${inputClass} resize-none`}
                 />
+                {/* Honeypot — insaanon ko nazar nahi aata, bots bhar dete hain */}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
+                {error ? (
+                  <p
+                    role="alert"
+                    className="rounded-2xl border border-red-300 bg-red-50 px-5 py-3.5 text-sm text-red-700"
+                  >
+                    {error}
+                  </p>
+                ) : null}
                 <button
                   type="submit"
-                  className="group flex w-full items-center justify-center gap-2 rounded-full bg-black px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:shadow-[0_20px_50px_rgba(0,0,0,0.35)]"
+                  disabled={sending}
+                  className="group flex w-full items-center justify-center gap-2 rounded-full bg-black px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:shadow-[0_20px_50px_rgba(0,0,0,0.35)] disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  Send Message
+                  {sending ? "Sending…" : "Send Message"}
                   <span
                     aria-hidden="true"
                     className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
