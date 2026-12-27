@@ -13,7 +13,7 @@ import Reveal, { SectionHeading } from "@/components/shared/Reveal";
  */
 const gallery = [
   {
-    src: "/images/gallery/unfpa-master-trainer-badge.jpg",
+    src: "/images/gallery/unfpa-master-trainer-banner.jpeg",
     alt: "UNFPA Global TFGBV Training Programme Master Trainer badge, Cohort 2",
   },
   {
