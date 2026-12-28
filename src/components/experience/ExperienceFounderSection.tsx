@@ -23,13 +23,13 @@ export default function ExperienceFounderSection() {
               </p>
             </div>
           </div>
-          <div className="absolute -bottom-8 -right-2 hidden w-40 rotate-3 overflow-hidden rounded-3xl border-4 border-black shadow-2xl sm:block lg:-right-8">
-            <div className="relative aspect-[3/4]">
+          <div className="absolute -bottom-8 -right-2 hidden w-36 rotate-3 overflow-hidden rounded-3xl border-4 border-black shadow-2xl sm:block lg:-right-8">
+            <div className="relative aspect-[9/16]">
               <Image
                 src="/images/gallery/red-carpet.jpg"
                 alt="Keutlwang Reid on the red carpet"
                 fill
-                sizes="160px"
+                sizes="144px"
                 className="object-cover"
               />
             </div>
